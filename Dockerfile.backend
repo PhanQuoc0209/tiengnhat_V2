@@ -1,0 +1,44 @@
+# =============================================================================
+# BACKEND DOCKERFILE (NestJS + Prisma + Node.js 20-alpine)
+# =============================================================================
+
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+# Copy package descriptors for monorepo
+COPY package*.json ./
+COPY backend/package*.json ./backend/
+
+# Install dependencies
+RUN npm ci
+
+# Copy backend source code and prisma schema
+COPY backend/ ./backend/
+
+# Generate Prisma Client & Build NestJS app
+WORKDIR /app/backend
+RUN npx prisma generate
+RUN npm run build
+
+# =============================================================================
+# PRODUCTION RUNNER
+# =============================================================================
+FROM node:20-alpine AS runner
+
+WORKDIR /app
+
+ENV NODE_ENV=production
+ENV PORT=4000
+
+# Copy node_modules and built dist
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/backend/dist ./backend/dist
+COPY --from=builder /app/backend/package*.json ./backend/
+COPY --from=builder /app/backend/prisma ./backend/prisma
+
+WORKDIR /app/backend
+
+EXPOSE 4000
+
+CMD ["node", "dist/src/main.js"]

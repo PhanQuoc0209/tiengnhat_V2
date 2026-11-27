@@ -1,0 +1,444 @@
+// Prisma Schema for Japanese Learning Platform (PostgreSQL)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  TEACHER
+  STUDENT
+}
+
+enum JLPTCode {
+  N5
+  N4
+  N3
+  N2
+  N1
+}
+
+enum EnrollmentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum EnrollmentAction {
+  APPLIED
+  APPROVED
+  REJECTED
+  REAPPLIED
+}
+
+enum NotificationType {
+  ENROLLMENT_REQUEST
+  ENROLLMENT_APPROVED
+  ENROLLMENT_REJECTED
+  SYSTEM
+}
+
+enum ExerciseType {
+  VOCABULARY
+  KANJI
+  GRAMMAR
+  READING
+  LISTENING
+  DICTATION
+}
+
+enum ProgressStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  phone        String?
+  passwordHash String
+  fullName     String
+  role         Role     @default(STUDENT)
+  avatarUrl    String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  profile             StudentProfile?
+  taughtCourses       Course[]             @relation("TeacherCourses")
+  enrollments         Enrollment[]         @relation("StudentEnrollments")
+  reviewedEnrollments Enrollment[]         @relation("ReviewerEnrollments")
+  enrollmentLogs      EnrollmentLog[]      @relation("ActorEnrollmentLogs")
+  notifications       Notification[]
+  progress            LearningProgress[]
+  quizAttempts        QuizAttempt[]
+  vocabProgress       VocabularyProgress[]
+
+  @@map("users")
+}
+
+model StudentProfile {
+  id               String   @id @default(uuid())
+  userId           String   @unique
+  targetLevel      JLPTCode @default(N5)
+  currentLevel     String?
+  dailyGoalMinutes Int      @default(30)
+  notes            String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("student_profiles")
+}
+
+model JLPTLevel {
+  id              String   @id @default(uuid())
+  code            JLPTCode @unique
+  title           String
+  tagline         String?
+  description     String
+  duration        String?
+  orderIndex      Int      @default(0)
+  requiredVocab   Int      @default(0)
+  requiredKanji   Int      @default(0)
+  requiredGrammar Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  courses Course[]
+
+  @@map("jlpt_levels")
+}
+
+model Course {
+  id            String   @id @default(uuid())
+  levelId       String
+  teacherId     String
+  title         String
+  slug          String   @unique
+  subtitle      String?
+  description   String
+  price         Int      @default(0)
+  originalPrice Int      @default(0)
+  badge         String?
+  isPublished   Boolean  @default(true)
+  orderIndex    Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  level       JLPTLevel    @relation(fields: [levelId], references: [id], onDelete: Restrict)
+  teacher     User         @relation("TeacherCourses", fields: [teacherId], references: [id], onDelete: Restrict)
+  lessons     Lesson[]
+  enrollments Enrollment[]
+
+  @@index([levelId, isPublished])
+  @@index([teacherId])
+  @@map("courses")
+}
+
+model Enrollment {
+  id              String           @id @default(uuid())
+  userId          String
+  courseId        String
+  status          EnrollmentStatus @default(PENDING)
+  appliedAt       DateTime         @default(now())
+  reviewedAt      DateTime?
+  reviewedBy      String?
+  rejectionReason String?
+  notes           String?
+  reapplyCount    Int              @default(0)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  user     User            @relation("StudentEnrollments", fields: [userId], references: [id], onDelete: Cascade)
+  course   Course          @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  reviewer User?           @relation("ReviewerEnrollments", fields: [reviewedBy], references: [id], onDelete: SetNull)
+  logs     EnrollmentLog[]
+
+  @@unique([userId, courseId])
+  @@index([status])
+  @@index([courseId])
+  @@map("enrollments")
+}
+
+model EnrollmentLog {
+  id                   String           @id @default(uuid())
+  enrollmentId         String?
+  studentEmailSnapshot String
+  courseTitleSnapshot  String
+  action               EnrollmentAction
+  actorId              String?
+  actorEmailSnapshot   String?
+  reasonOrNote         String?
+  metadataJson         Json?
+  createdAt            DateTime         @default(now())
+
+  enrollment Enrollment? @relation(fields: [enrollmentId], references: [id], onDelete: Restrict)
+  actor      User?       @relation("ActorEnrollmentLogs", fields: [actorId], references: [id], onDelete: Restrict)
+
+  @@index([enrollmentId])
+  @@index([studentEmailSnapshot])
+  @@map("enrollment_logs")
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  userId    String
+  title     String
+  message   String
+  type      NotificationType
+  link      String?
+  isRead    Boolean          @default(false)
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead, createdAt(sort: Desc)])
+  @@map("notifications")
+}
+
+model Lesson {
+  id               String   @id @default(uuid())
+  courseId         String
+  title            String
+  summary          String?
+  orderIndex       Int      @default(0)
+  estimatedMinutes Int      @default(30)
+  isFreePreview    Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  course       Course             @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  vocabularies Vocabulary[]
+  kanjis       Kanji[]
+  grammars     Grammar[]
+  readings     Reading[]
+  listenings   Listening[]
+  exercises    Exercise[]
+  videos       Video[]
+  materials    LearningMaterial[]
+  progress     LearningProgress[]
+
+  @@index([courseId, orderIndex])
+  @@map("lessons")
+}
+
+model Vocabulary {
+  id              String   @id @default(uuid())
+  lessonId        String
+  word            String
+  readingHiragana String
+  romaji          String?
+  hanViet         String?
+  meaningVi       String
+  exampleJp       String?
+  exampleVi       String?
+  audioUrl        String?
+  orderIndex      Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  lesson   Lesson               @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  progress VocabularyProgress[]
+
+  @@map("vocabularies")
+}
+
+model Kanji {
+  id            String   @id @default(uuid())
+  lessonId      String
+  character     String
+  hanViet       String
+  onyomi        String?
+  kunyomi       String?
+  strokeCount   Int      @default(1)
+  radical       String?
+  strokeSvg     String?
+  mnemonicStory String?
+  examplesJson  Json?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@map("kanjis")
+}
+
+model Grammar {
+  id           String   @id @default(uuid())
+  lessonId     String
+  titlePattern String
+  meaningVi    String
+  usageRules   String?
+  explanation  String
+  examplesJson Json?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@map("grammars")
+}
+
+model Reading {
+  id              String   @id @default(uuid())
+  lessonId        String
+  title           String
+  contentJp       String
+  contentVi       String?
+  vocabularyNotes String?
+  audioUrl        String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@map("readings")
+}
+
+model Listening {
+  id              String   @id @default(uuid())
+  lessonId        String
+  title           String
+  audioUrl        String
+  durationSeconds Int      @default(0)
+  transcriptJp    String?
+  transcriptVi    String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@map("listenings")
+}
+
+model Exercise {
+  id           String       @id @default(uuid())
+  lessonId     String
+  type         ExerciseType @default(VOCABULARY)
+  title        String
+  instructions String?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  lesson       Lesson        @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  questions    Question[]
+  quizAttempts QuizAttempt[]
+
+  @@map("exercises")
+}
+
+model Question {
+  id            String   @id @default(uuid())
+  exerciseId    String
+  questionText  String
+  audioUrl      String?
+  imageUrl      String?
+  optionsJson   Json
+  correctAnswer Int      @default(0)
+  explanation   String?
+  orderIndex    Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  exercise Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+
+  @@map("questions")
+}
+
+model LearningProgress {
+  id              String         @id @default(uuid())
+  userId          String
+  lessonId        String
+  status          ProgressStatus @default(NOT_STARTED)
+  progressPercent Int            @default(0)
+  lastAccessedAt  DateTime       @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@map("learning_progress")
+}
+
+model QuizAttempt {
+  id              String   @id @default(uuid())
+  userId          String
+  exerciseId      String
+  score           Int      @default(0)
+  maxScore        Int      @default(100)
+  passed          Boolean  @default(false)
+  userAnswersJson Json?
+  completedAt     DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exercise Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+
+  @@map("quiz_attempts")
+}
+
+model VocabularyProgress {
+  id             String   @id @default(uuid())
+  userId         String
+  vocabularyId   String
+  memoryLevel    Int      @default(0)
+  repetitions    Int      @default(0)
+  intervalDays   Int      @default(1)
+  nextReviewAt   DateTime @default(now())
+  lastReviewedAt DateTime @default(now())
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  vocabulary Vocabulary @relation(fields: [vocabularyId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, vocabularyId])
+  @@map("vocabulary_progress")
+}
+
+model LearningMaterial {
+  id        String   @id @default(uuid())
+  lessonId  String
+  title     String
+  fileType  String   @default("PDF")
+  fileUrl   String
+  fileSize  String?
+  createdAt DateTime @default(now())
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@map("learning_materials")
+}
+
+model Video {
+  id              String   @id @default(uuid())
+  lessonId        String
+  title           String
+  videoUrl        String
+  durationSeconds Int      @default(0)
+  createdAt       DateTime @default(now())
+
+  lesson    Lesson     @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  subtitles Subtitle[]
+
+  @@map("videos")
+}
+
+model Subtitle {
+  id          String @id @default(uuid())
+  videoId     String
+  startTimeMs Int
+  endTimeMs   Int
+  textJp      String
+  textVi      String
+  orderIndex  Int    @default(0)
+
+  video Video @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@map("subtitles")
+}

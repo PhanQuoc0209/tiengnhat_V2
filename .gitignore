@@ -1,0 +1,67 @@
+# Dependencies
+node_modules/
+*/node_modules/
+.pnp
+.pnp.js
+.yarn/cache
+
+# Build outputs
+dist/
+*/dist/
+.next/
+*/.next/
+out/
+*/out/
+build/
+*/build/
+
+# Testing & Coverage
+coverage/
+*/coverage/
+
+# Environment variables
+.env
+.env.*
+.env*.local
+.env.development
+.env.production
+.env.staging
+.env.test
+*.local
+!.env*.example
+!*.example
+
+# Development scratch scripts & visual exports
+scratch/
+visual_review_export/
+
+# Database backups & SQL dumps
+backups/
+*/backups/
+*.sql
+*.dump
+!backend/prisma/migrations/**/migration.sql
+
+# System & Editor
+.DS_Store
+Thumbs.db
+*.pem
+*.tsbuildinfo
+next-env.d.ts
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Local database cluster
+pgdata/
+*/pgdata/
+backend/pgdata/
+
+# Ignore local backup files
+*.bak
+*.backup
+*.orig
+*.old

@@ -1,0 +1,468 @@
+@import "tailwindcss";
+
+@variant dark (&:where([data-theme="dark"], .dark, [data-theme="dark"] *, .dark *));
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-supporting: var(--supporting);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-card-border: var(--card-border);
+  --color-border: var(--border);
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+  --color-accent-gold: var(--accent-gold);
+  --color-accent-sand: var(--accent-sand);
+  --color-accent-cream: var(--accent-cream);
+
+  --font-sans: "Onest", "Be Vietnam Pro", "Zen Maru Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-jp: "Zen Maru Gothic", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-serif: "Onest", "Be Vietnam Pro", "Zen Maru Gothic", sans-serif;
+}
+
+:root, :root[data-theme="light"], html.light, html:not(.dark) {
+  /* ========================================================================= */
+  /* JAPANESE MORNING / ZEN EDITORIAL LIGHT THEME                              */
+  /* Warm Ivory #F7F5EF · White Surfaces · Natural Green #718477 · Akane Vermilion #B94B50 */
+  /* ========================================================================= */
+  --paper: #F7F5EF;
+  --surface: #FFFFFF;
+  --surface-2: #F1EDE4;
+  --ruled: #E8E3D7;
+  --ruled-2: #DFD8C9;
+  --ink: #343B42;
+  --ink-2: #5F666D;
+  --ink-3: #8C939A;
+  --line: rgba(113, 132, 119, 0.18);
+  --line-2: rgba(113, 132, 119, 0.30);
+  --line-soft: rgba(113, 132, 119, 0.10);
+  --vermilion: #B94B50;
+  --ember: #C9A66B;
+  --gold: #C9A66B;
+  --ai: #B94B50;
+  --ai-2: #A13C41;
+  --ai-deep: #8A2F34;
+  --ai-wash: rgba(185, 75, 80, 0.10);
+  --shu: #B94B50;
+  --matsuba: #718477;
+  --matsuba-wash: rgba(113, 132, 119, 0.12);
+  --shadow: 0 1px 4px rgba(52, 59, 66, 0.05), 0 8px 24px -6px rgba(52, 59, 66, 0.08);
+  --tt-glow: rgba(185, 75, 80, 0.20);
+  --tt-moon: rgba(201, 166, 107, 0.25);
+  --iro-1: #B94B50;
+  --iro-2: #C9A66B;
+  --iro-3: #718477;
+  --iro-4: #C9A66B;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --primary: var(--vermilion);
+  --primary-foreground: #ffffff;
+  --primary-hover: var(--ai-2);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--ink);
+  --supporting: var(--line);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --card-border: var(--line);
+  --border: var(--line);
+  --text-main: var(--ink);
+  --text-muted: var(--ink-2);
+  --accent-gold: var(--gold);
+  --accent-sand: var(--line-2);
+  --accent-cream: var(--surface-2);
+  --radius: 0.75rem;
+}
+
+:root[data-theme="dark"], html.dark, .dark {
+  /* ========================================================================= */
+  /* THREEUI KAGE THEME: Signature Kyoto Temple Night (Obsidian & Vermilion)   */
+  /* ========================================================================= */
+  --paper: #05070A;
+  --surface: #0A0E12;
+  --surface-2: #12171F;
+  --ruled: #171E27;
+  --ruled-2: #212A36;
+  --ink: #DFE7E0;
+  --ink-2: #AAB4AD;
+  --ink-3: #78837C;
+  --bone: #DFE7E0;
+  --bone-dim: #AAB4AD;
+  --muted: #78837C;
+  --line: rgba(223, 231, 224, 0.13);
+  --line-2: rgba(223, 231, 224, 0.22);
+  --line-soft: rgba(223, 231, 224, 0.07);
+  --vermilion: #E0231C;
+  --ember: #FF5A3C;
+  --gold: #C9A24A;
+  --ai: #E0231C;
+  --ai-2: #FF3B33;
+  --ai-deep: #4A0806;
+  --ai-wash: rgba(224, 35, 28, 0.18);
+  --shu: #FF5A3C;
+  --matsuba: #38B273;
+  --matsuba-wash: #0B2418;
+  --shadow: 0 2px 4px #00000080, 0 8px 28px -4px rgba(0, 0, 0, 0.8), 0 0 1px 1px rgba(223, 231, 224, 0.08);
+  --tt-glow: rgba(224, 35, 28, 0.28);
+  --tt-moon: rgba(224, 35, 28, 0.20);
+  --iro-1: #E0231C;
+  --iro-2: #FF5A3C;
+  --iro-3: #38B273;
+  --iro-4: #C9A24A;
+
+  --background: var(--paper);
+  --foreground: var(--bone);
+  --primary: var(--vermilion);
+  --primary-foreground: #ffffff;
+  --primary-hover: var(--ai-2);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--bone);
+  --supporting: var(--line);
+  --card: var(--surface);
+  --card-foreground: var(--bone);
+  --card-border: var(--line);
+  --border: var(--line);
+  --text-main: var(--bone);
+  --text-muted: var(--bone-dim);
+  --accent-gold: var(--gold);
+  --accent-sand: var(--line-2);
+  --accent-cream: var(--surface-2);
+  --radius: 0.75rem;
+}
+
+/* Base Body & Genko Grid Overlay with Ambient Lighting */
+body {
+  background: transparent !important;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(to right, var(--ruled) 1px, transparent 1px),
+                    linear-gradient(to bottom, var(--ruled) 1px, transparent 1px);
+  background-size: 2.5rem 2.5rem;
+  opacity: 0.18;
+}
+
+/* Manabiman Specular Shiny Border Reflections (.frame) */
+.frame, .frame-shiny {
+  background: linear-gradient(var(--surface), var(--surface)) padding-box,
+              linear-gradient(140deg, color-mix(in srgb, var(--ai) 42%, transparent), color-mix(in srgb, var(--ai) 10%, transparent) 45%, color-mix(in srgb, var(--line-2) 70%, transparent)) border-box !important;
+  border: 1px solid transparent !important;
+  box-shadow: var(--shadow);
+}
+
+.frame-paper {
+  background: linear-gradient(var(--paper), var(--paper)) padding-box,
+              linear-gradient(140deg, color-mix(in srgb, var(--ai) 34%, transparent), color-mix(in srgb, var(--ai) 6%, transparent) 50%, color-mix(in srgb, var(--line-2) 60%, transparent)) border-box !important;
+  border: 1px solid transparent !important;
+}
+
+/* Signature Rainbow Gradient Accent Bar */
+.accent-bar {
+  display: block;
+  height: 3px;
+  background: linear-gradient(to right, var(--vermilion), var(--ember), var(--gold));
+}
+
+/* ============================================================================= */
+/* THREEUI KAGE SHADER FRAME & SCENE CONTAINERS                                  */
+/* ============================================================================= */
+.shader-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  border-radius: 0;
+  border: none;
+  background: #05070a;
+  box-shadow: none;
+}
+
+.kage-glow-vermilion {
+  box-shadow: 0 0 24px -4px rgba(224, 35, 28, 0.4);
+}
+
+.kage-border-vermilion {
+  border-color: rgba(224, 35, 28, 0.4) !important;
+}
+
+/* Luminous Glow Hover */
+.glow-hover {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glow-hover:hover {
+  box-shadow: 0 14px 34px -12px var(--ai);
+  border-color: color-mix(in srgb, var(--ai) 50%, transparent);
+  transform: translateY(-2px);
+}
+
+/* Synchronized UI Class Overrides (Light Mode) */
+.bg-\[\#F6F2E9\] {
+  background-color: var(--paper) !important;
+}
+.bg-\[\#FCFAF6\] {
+  background-color: var(--surface-2) !important;
+}
+.bg-white {
+  background-color: var(--surface) !important;
+}
+.text-\[\#34383D\],
+.text-\[\#2D3136\] {
+  color: var(--ink) !important;
+}
+.text-\[\#725B30\],
+.text-\[\#666C73\] {
+  color: var(--ink-2) !important;
+}
+.border-\[\#E2E3E4\],
+.border-\[\#EADBCA\] {
+  border-color: var(--line) !important;
+}
+.border-\[\#D8C7A8\] {
+  border-color: var(--line-2) !important;
+}
+
+/* Synchronized Legacy Palette to Kage Vermilion & Kyoto Night Theme */
+.bg-\[\#CF9556\],
+.bg-\[\#BA7E33\],
+.bg-\[\#B99B62\],
+.bg-\[\#B38D5B\],
+.bg-\[\#A5874E\],
+.bg-\[\#A88A58\] {
+  background-color: var(--ai) !important;
+  color: #ffffff !important;
+}
+.hover\:bg-\[\#BA7E33\]:hover,
+.hover\:bg-\[\#CF9556\]:hover,
+.hover\:bg-\[\#A5874E\]:hover,
+.hover\:bg-\[\#A88A58\]:hover,
+.hover\:bg-\[\#B99B62\]:hover {
+  background-color: var(--ai-2) !important;
+  color: #ffffff !important;
+}
+.text-\[\#CF9556\],
+.text-\[\#BA7E33\],
+.text-\[\#B99B62\],
+.text-\[\#B38D5B\],
+.text-\[\#A88A58\] {
+  color: var(--ai) !important;
+}
+.hover\:text-\[\#CF9556\]:hover,
+.hover\:text-\[\#B99B62\]:hover {
+  color: var(--ai-2) !important;
+}
+.border-\[\#CF9556\],
+.border-\[\#BA7E33\],
+.border-\[\#B99B62\],
+.border-\[\#B38D5B\],
+.border-\[\#A5874E\],
+.border-\[\#A88A58\] {
+  border-color: var(--ai) !important;
+}
+.fill-\[\#B99B62\],
+.fill-\[\#B38D5B\] {
+  fill: var(--gold) !important;
+  color: var(--gold) !important;
+}
+.bg-\[\#B99B62\]\/10,
+.bg-\[\#B99B62\]\/15,
+.bg-\[\#D8C7A8\]\/40,
+.bg-\[\#D8C7A8\]\/50 {
+  background-color: var(--ai-wash) !important;
+}
+.from-\[\#B99B62\] {
+  --tw-gradient-from: var(--ai) var(--tw-gradient-from-position) !important;
+}
+.to-\[\#A5874E\],
+.to-\[\#A88A58\] {
+  --tw-gradient-to: var(--ai-2) var(--tw-gradient-to-position) !important;
+}
+
+header,
+aside {
+  background-color: color-mix(in srgb, var(--surface) 92%, transparent) !important;
+  border-color: var(--line) !important;
+  backdrop-filter: blur(14px);
+}
+
+/* Synchronized UI Class Overrides (Dark Mode) */
+[data-theme="dark"] body {
+  background: transparent !important;
+  color: var(--foreground) !important;
+}
+
+[data-theme="dark"] .bg-\[\#F6F2E9\] {
+  background-color: var(--background) !important;
+}
+
+[data-theme="dark"] .bg-\[\#FCFAF6\] {
+  background-color: var(--surface) !important;
+}
+
+[data-theme="dark"] .bg-white {
+  background-color: var(--surface) !important;
+}
+
+[data-theme="dark"] .text-\[\#34383D\],
+[data-theme="dark"] .text-\[\#2D3136\] {
+  color: var(--foreground) !important;
+}
+
+[data-theme="dark"] .text-\[\#725B30\],
+[data-theme="dark"] .text-\[\#666C73\] {
+  color: var(--text-muted) !important;
+}
+
+[data-theme="dark"] .border-\[\#E2E3E4\],
+[data-theme="dark"] .border-\[\#EADBCA\],
+[data-theme="dark"] .border-\[\#D8C7A8\] {
+  border-color: var(--border) !important;
+}
+
+[data-theme="dark"] aside,
+[data-theme="dark"] header {
+  background-color: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--paper);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-2);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ai);
+}
+
+/* Subtle transitions for cards & buttons */
+.subtle-shadow {
+  box-shadow: 0 4px 20px -2px rgba(52, 56, 61, 0.05), 0 2px 6px -1px rgba(52, 56, 61, 0.03);
+}
+
+.subtle-shadow-hover {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.subtle-shadow-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -4px rgba(185, 155, 98, 0.12), 0 4px 10px -2px rgba(52, 56, 61, 0.05);
+}
+
+.japanese-char {
+  font-family: var(--font-jp);
+}
+
+/* ============================================================================= */
+/* MASCOT PROMO ANIMATIONS (Brand Spokesperson Animation)                        */
+/* ============================================================================= */
+@keyframes mascot-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+}
+
+@keyframes mascot-shadow {
+  0%, 100% {
+    transform: scaleX(1);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scaleX(0.85);
+    opacity: 0.12;
+  }
+}
+
+@keyframes sparkle-twinkle {
+  0%, 100% {
+    transform: scale(0.9) rotate(0deg);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.15) rotate(15deg);
+    opacity: 1;
+  }
+}
+
+.animate-mascot-float {
+  animation: mascot-float 3.5s ease-in-out infinite;
+}
+
+.animate-mascot-shadow {
+  animation: mascot-shadow 3.5s ease-in-out infinite;
+}
+
+.animate-sparkle-twinkle {
+  animation: sparkle-twinkle 2s ease-in-out infinite;
+}
+
+/* ============================================================================= */
+/* SAKURA FALLING PETALS ANIMATION                                              */
+/* ============================================================================= */
+@keyframes sakura-fall {
+  0% {
+    top: -5%;
+    transform: translateX(0) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.8;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    top: 105%;
+    transform: translateX(100px) rotate(360deg) scale(1);
+    opacity: 0;
+  }
+}
+
+.sakura-petal {
+  position: fixed;
+  top: -5%;
+  pointer-events: none;
+  z-index: 35;
+  user-select: none;
+  will-change: transform, top, opacity;
+  animation-name: sakura-fall;
+  animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  animation-iteration-count: infinite;
+}
+
+/* ============================================================================= */
+/* ANTI-SCREENSHOT & ANTI-PRINT PROTECTION                                      */
+/* ============================================================================= */
+@media print {
+  html, body {
+    display: none !important;
+    visibility: hidden !important;
+    background-color: #000000 !important;
+  }
+}
+
